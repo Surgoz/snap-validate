@@ -984,6 +984,15 @@ describe('Snap Validate Tests', () => {
       expect(result.errors).toContain('Invalid URL format');
     });
 
+    test.each(['gopher://example.com:99999', 'http:// example.com:99999'])(
+      'reports only one error when both the URL and port are invalid in %s',
+      (value) => {
+        expect(validators.url(value).validate().errors).toEqual([
+          'Invalid URL format'
+        ]);
+      }
+    );
+
     test('should validate HTTPS URL', () => {
       const result = validators.url('https://example.com').validate();
       expect(result.isValid).toBe(true);
