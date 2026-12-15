@@ -182,7 +182,7 @@ const PRESETS = {
   url: {
     label: 'Website address',
     idle: 'Type a URL, or try an example.',
-    samples: () => ['https://example.com/docs', 'example.com'],
+    samples: () => ['http://localhost:3000', 'http://localhost:65536'],
     build: (value) => validators.url(value),
     call: () => ['url', []]
   },
