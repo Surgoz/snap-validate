@@ -1,12 +1,14 @@
 const { BaseValidator } = require('../core/BaseValidator');
 const { MAX_INPUT_LENGTH } = require('../utils/safeRegex');
 
+const urlRegex = /^(https?|ftp):\/\/[^\s/$.?#].[^\s]*$/i;
+
 const hasValidPort = (value) => {
   const text = String(value);
-  const start = text.indexOf('://');
   // The pattern rule already reports oversized or malformed URLs.
-  if (start < 0 || text.length > MAX_INPUT_LENGTH) return true;
+  if (text.length > MAX_INPUT_LENGTH || !urlRegex.test(text)) return true;
 
+  const start = text.indexOf('://');
   const [authority] = text.slice(start + 3).split(/[/?#]/, 1);
   const host = authority.slice(authority.lastIndexOf('@') + 1);
   // Skip colons inside a bracketed IPv6 address.
@@ -19,7 +21,6 @@ const hasValidPort = (value) => {
 };
 
 const url = (value) => {
-  const urlRegex = /^(https?|ftp):\/\/[^\s/$.?#].[^\s]*$/i;
   return new BaseValidator(value)
     .required('URL is required')
     .pattern(urlRegex, 'Invalid URL format')
